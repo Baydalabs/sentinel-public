@@ -94,8 +94,10 @@
     document.getElementById("join").href = app;
     document.getElementById("code").textContent = code;
     document.getElementById("copy").addEventListener("click", function () {
-      var done = function () { document.getElementById("copy").textContent = "Copied. Paste it in Sentinel."; };
-      if (navigator.clipboard) { navigator.clipboard.writeText(code).then(done, done); } else { done(); }
+      var button = document.getElementById("copy");
+      var done = function () { button.textContent = "Copied. Paste it in Sentinel."; };
+      var failed = function () { button.textContent = "Press and hold the code above to copy it."; };
+      if (navigator.clipboard) { navigator.clipboard.writeText(code).then(done, failed); } else { failed(); }
     });
   }
 </script>
